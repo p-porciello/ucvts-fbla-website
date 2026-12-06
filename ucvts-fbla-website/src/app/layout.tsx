@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
+
+import Navbar from "@/components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,6 +12,18 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const jakartaBold = Plus_Jakarta_Sans({
+  variable: "--font-jakarta-bold",
+  subsets: ['latin', 'latin-ext'],
+  weight: ['700']
+});
+
+const inter = Plus_Jakarta_Sans({
+  variable: "--font-inter",
+  subsets: ['latin', 'latin-ext'],
+  weight: ['300']
 });
 
 export const metadata: Metadata = {
@@ -22,8 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <Navbar/>
+        {children}
+      </body>
     </html>
   );
 }
