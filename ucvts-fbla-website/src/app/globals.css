@@ -46,4 +46,39 @@ h1, h2 {
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--fbla-yellow);
+  text-underline-offset: 2px;
+}
+
+nav {
+  height: 8vh;
+  background-color: var(--accent);
+  color: white;
+}
+
+#nav-links {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0px 1em 0px 1.5em;
+  gap: 1.5em;
+  
+}
+
+@utility yellow-underline {
+  text-decoration: underline;
+  text-decoration-color: var(--fbla-yellow);
+  text-underline-offset: 2px;
+}
+
+.hero-section {
+  height: 100vh;
+}
+
+.hero-section-text {
+  height: 100%;
+  background-color: var(--background);
+  width: 50%;
+  border-top-right-radius: 400px;
+  color: var(--primary-text);
 }
